@@ -15,13 +15,16 @@ function Results({ statement, onRegenerate, onStartOver, isRegenerating }) {
 
   return (
     <div className="animate-fade-in">
-      <h2 className="text-3xl font-serif font-bold text-center text-white mb-8">
+      <h2 className="text-3xl font-serif font-bold text-center mb-8 drop-shadow-lg" style={{ color: '#ffffff' }}>
         Your Mission Statement
       </h2>
 
-      <div className="bg-gray-800/50 backdrop-blur-sm border border-gold/20 rounded-lg p-8 mb-6">
+      <div className="rounded-xl p-10 mb-6 shadow-2xl" style={{
+        background: 'linear-gradient(135deg, rgba(45, 55, 72, 0.95) 0%, rgba(45, 55, 72, 0.9) 100%)',
+        border: '3px solid rgba(255, 140, 0, 0.6)',
+      }}>
         <div className="prose prose-lg max-w-none">
-          <p className="text-xl leading-relaxed text-gray-100 font-serif italic">
+          <p className="text-2xl leading-relaxed font-serif italic drop-shadow" style={{ color: '#ffffff' }}>
             "{statement}"
           </p>
         </div>
@@ -30,7 +33,20 @@ function Results({ statement, onRegenerate, onStartOver, isRegenerating }) {
       <div className="flex flex-col sm:flex-row gap-4">
         <button
           onClick={handleCopy}
-          className="flex-1 bg-gray-800/50 hover:bg-gray-800/70 border border-gold/20 hover:border-gold text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+          className="flex-1 font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-lg"
+          style={{
+            backgroundColor: 'rgba(45, 55, 72, 0.9)',
+            border: '2px solid rgba(255, 140, 0, 0.5)',
+            color: '#ffffff',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = 'rgba(45, 55, 72, 1)';
+            e.currentTarget.style.borderColor = '#ff8c00';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = 'rgba(45, 55, 72, 0.9)';
+            e.currentTarget.style.borderColor = 'rgba(255, 140, 0, 0.5)';
+          }}
         >
           {copied ? (
             <>
@@ -52,7 +68,24 @@ function Results({ statement, onRegenerate, onStartOver, isRegenerating }) {
         <button
           onClick={onRegenerate}
           disabled={isRegenerating}
-          className="flex-1 bg-gray-800/50 hover:bg-gray-800/70 border border-gold/20 hover:border-gold text-white font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2"
+          className="flex-1 font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 shadow-lg"
+          style={{
+            backgroundColor: 'rgba(45, 55, 72, 0.9)',
+            border: '2px solid rgba(255, 140, 0, 0.5)',
+            color: '#ffffff',
+          }}
+          onMouseEnter={(e) => {
+            if (!isRegenerating) {
+              e.currentTarget.style.backgroundColor = 'rgba(45, 55, 72, 1)';
+              e.currentTarget.style.borderColor = '#ff8c00';
+            }
+          }}
+          onMouseLeave={(e) => {
+            if (!isRegenerating) {
+              e.currentTarget.style.backgroundColor = 'rgba(45, 55, 72, 0.9)';
+              e.currentTarget.style.borderColor = 'rgba(255, 140, 0, 0.5)';
+            }
+          }}
         >
           {isRegenerating ? (
             <>
@@ -74,7 +107,17 @@ function Results({ statement, onRegenerate, onStartOver, isRegenerating }) {
 
         <button
           onClick={onStartOver}
-          className="flex-1 bg-gold hover:bg-gold-dark text-gray-900 font-semibold py-3 px-6 rounded-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2"
+          className="flex-1 font-bold py-3 px-6 rounded-lg transition-all transform hover:scale-105 active:scale-95 flex items-center justify-center gap-2 shadow-lg"
+          style={{
+            backgroundColor: '#ff8c00',
+            color: '#1a202c',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = '#e67e00';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = '#ff8c00';
+          }}
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -83,7 +126,7 @@ function Results({ statement, onRegenerate, onStartOver, isRegenerating }) {
         </button>
       </div>
 
-      <p className="mt-6 text-center text-sm text-gray-500">
+      <p className="mt-6 text-center text-sm" style={{ color: '#cbd5e0' }}>
         Not quite right? Try regenerating or start over with different inputs.
       </p>
     </div>

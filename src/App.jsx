@@ -85,13 +85,13 @@ Create a mission statement that is clear, focused, and demonstrates value to the
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900">
+    <div className="min-h-screen bg-gradient-to-br from-gray-800 via-gray-850 to-gray-900" style={{ background: 'linear-gradient(135deg, #2d3748 0%, #1a202c 50%, #171923 100%)' }}>
       <div className="container mx-auto px-4 py-8 max-w-4xl">
         <header className="text-center mb-12">
-          <h1 className="text-5xl md:text-6xl font-serif font-bold text-gold mb-4">
+          <h1 className="text-5xl md:text-6xl font-serif font-bold mb-4 drop-shadow-2xl" style={{ color: '#ff8c00' }}>
             Mission Statement Generator
           </h1>
-          <p className="text-gray-400 text-lg">
+          <p className="text-xl" style={{ color: '#e2e8f0' }}>
             Craft a clear, impactful mission statement powered by AI
           </p>
         </header>
