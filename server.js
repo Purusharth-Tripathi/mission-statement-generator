@@ -63,7 +63,7 @@ app.post('/api/generate', async (req, res) => {
 });
 
 // Serve index.html for all other routes (for client-side routing)
-app.get('*', (req, res) => {
+app.use((req, res) => {
   res.sendFile(path.join(__dirname, 'dist', 'index.html'));
 });
 
