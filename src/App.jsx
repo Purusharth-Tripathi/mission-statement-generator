@@ -19,7 +19,12 @@ function App() {
     setFormData(data);
 
     try {
-      const response = await fetch('http://localhost:3500/api/generate', {
+      // Use relative URL in production, localhost in development
+      const apiUrl = import.meta.env.PROD
+        ? '/api/generate'
+        : 'http://localhost:3500/api/generate';
+
+      const response = await fetch(apiUrl, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
